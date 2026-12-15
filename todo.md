@@ -1,6 +1,8 @@
 Next
 ====
 
+- Popups with CSS `zoom` on `<html>`: the tether's position correction overshoots (by about −0.37 of the error per sync at `zoom: 1.37`), so a popup needs several syncs to settle at its anchor after opening. Browser zoom is not affected. Likely cause: `getBoundingClientRect()` returns zoomed coordinates, while `left`/`top` are set in unzoomed CSS pixels (see `Tether#_moveTo()` in `src/unpoly/layer/tether.ts`). Found on 2026-12-15 while adding the cheap tether sync (unpoly 070264ef1). Pre-existing, not caused by that change.
+
 - When a form with [up-disable] disables a field with [up-validate], we probably don't want to trigger a `change` event (that would cause another validation request while we're submitting)
 
 - Bin über einen Edge Case mit Unpoly gestolpert:
